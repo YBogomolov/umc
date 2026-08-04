@@ -265,7 +265,9 @@ export async function generatePdf(minisData: MiniData[], config: ExportConfig): 
   let page = pdfDoc.addPage([A4_WIDTH, A4_HEIGHT]);
 
   // Start from top of page
-  let currentY = A4_HEIGHT - spacingPt;
+  const pageBorderOffset = spacingPt * 2; // Offset 1cm to accommodate print borders
+
+  let currentY = A4_HEIGHT - pageBorderOffset;
 
   for (let rowIdx = 0; rowIdx < rows.length; rowIdx++) {
     const row = rows[rowIdx];
@@ -273,15 +275,15 @@ export async function generatePdf(minisData: MiniData[], config: ExportConfig): 
     const totalAssemblyH = (backdropH + flapH) * 2;
 
     // Check if we need a new page
-    if (currentY - totalAssemblyH < spacingPt) {
+    if (currentY - totalAssemblyH < pageBorderOffset) {
       page = pdfDoc.addPage([A4_WIDTH, A4_HEIGHT]);
-      currentY = A4_HEIGHT - spacingPt;
+      currentY = A4_HEIGHT - pageBorderOffset;
     }
 
     // Move to row start position (top of the row)
     currentY -= totalAssemblyH;
 
-    let currentX = spacingPt;
+    let currentX = pageBorderOffset;
 
     // Draw all minis in this row
     for (const mini of row) {
