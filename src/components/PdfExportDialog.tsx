@@ -237,7 +237,6 @@ function PdfExportDialog({ isOpen, onClose }: PdfExportDialogProps): React.React
       const fileName = `${selectedNames} - ${timestamp}.pdf`;
 
       await downloadPdf(minisData, fileName, config);
-      onClose();
     } catch (error) {
       console.error('Failed to export PDF:', error);
     } finally {

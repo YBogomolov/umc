@@ -249,3 +249,7 @@ restoreAuth() - Attempt silent re-authentication
 ### Feature 12 follow-up: Nano Banana 2 Lite (2026-12-13)
 
 - Added `gemini-3.1-flash-lite-image` (label "Gemini 3.1 Flash Lite (Nano Banana 2 Lite)") after Nano Banana 2 in `GEMINI_MODEL_IDS` and `GEMINI_MODELS`.
+
+### PDF export dialog stays open (2026-12-13)
+
+- `PdfExportDialog` does not close after a successful export. The user can export again with changed settings. Only the user closes the dialog.
