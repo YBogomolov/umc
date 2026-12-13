@@ -2,7 +2,7 @@ import { type DBSchema, type IDBPDatabase, openDB } from 'idb';
 
 import { generateMiniName } from '@/lib/nameGenerator';
 import type { Opaque } from '@/lib/types';
-import type { GeminiModel, TabId } from '@/store/types';
+import type { TabId } from '@/store/types';
 
 // --- Schema ---
 
@@ -38,7 +38,8 @@ export interface MiniRecord {
   readonly updatedAt: number;
   readonly frontalThumbDataUrl: string | null;
   readonly selectedImages: Record<TabId, ImageId | null>;
-  readonly geminiModel: GeminiModel;
+  /** Raw stored ID. Old records can contain retired IDs. Read it with `toGeminiModel`. */
+  readonly geminiModel: string;
 }
 
 export interface ImageRecord {

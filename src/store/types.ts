@@ -2,7 +2,16 @@ import { CollectionId, ImageId, MiniId } from '@/services/db';
 
 export type TabId = 'frontal' | 'back' | 'base';
 
-export type GeminiModel = 'gemini-2.5-flash-image' | 'gemini-3-pro-image-preview' | 'gemini-3.1-flash-image-preview';
+export const GEMINI_MODEL_IDS = [
+  'gemini-nano-banana-3',
+  'gemini-nano-banana-2.1',
+  'gemini-3.1-flash-image',
+  'gemini-3.1-flash-lite-image',
+  'gemini-3-pro-image',
+  'gemini-2.5-flash-image',
+] as const;
+
+export type GeminiModel = (typeof GEMINI_MODEL_IDS)[number];
 
 export const DEFAULT_GEMINI_MODEL: GeminiModel = 'gemini-2.5-flash-image';
 
@@ -11,11 +20,26 @@ export interface ModelSelectOption {
   readonly label: string;
 }
 
-export const GEMINI_MODELS: ModelSelectOption[] = [
-  { value: 'gemini-3.1-flash-image-preview', label: 'Gemini 3.1 Flash (Nano Banana 2)' },
-  { value: 'gemini-3-pro-image-preview', label: 'Gemini 3 Pro Image Preview' },
+export const GEMINI_MODELS: readonly ModelSelectOption[] = [
+  { value: 'gemini-nano-banana-3', label: 'Nano Banana 3' },
+  { value: 'gemini-nano-banana-2.1', label: 'Nano Banana 2.1' },
+  { value: 'gemini-3.1-flash-image', label: 'Gemini 3.1 Flash (Nano Banana 2)' },
+  { value: 'gemini-3.1-flash-lite-image', label: 'Gemini 3.1 Flash Lite (Nano Banana 2 Lite)' },
+  { value: 'gemini-3-pro-image', label: 'Gemini 3 Pro (Nano Banana Pro)' },
   { value: 'gemini-2.5-flash-image', label: 'Gemini 2.5 Flash (Nano Banana)' },
 ];
+
+/** Preview model IDs that Google replaced with stable IDs. Saved minis and backups can contain them. */
+const LEGACY_GEMINI_MODELS: Readonly<Record<string, GeminiModel>> = {
+  'gemini-3.1-flash-image-preview': 'gemini-3.1-flash-image',
+  'gemini-3-pro-image-preview': 'gemini-3-pro-image',
+};
+
+const isGeminiModel = (value: string): value is GeminiModel => GEMINI_MODEL_IDS.some((id) => id === value);
+
+/** Converts a stored model ID to a current one. Unknown IDs become the default model. */
+export const toGeminiModel = (value: string): GeminiModel =>
+  isGeminiModel(value) ? value : (LEGACY_GEMINI_MODELS[value] ?? DEFAULT_GEMINI_MODEL);
 
 export interface GeneratedImage {
   readonly id: ImageId;

@@ -232,3 +232,20 @@ restoreAuth() - Attempt silent re-authentication
 - Failed silent auth: Shows as disconnected, user must reconnect manually
 
 ---
+
+---
+
+## Feature 12: Nano Banana 3 (2026-12-13)
+
+- Added `gemini-nano-banana-3` (label "Nano Banana 3") to `GeminiModel` and as the first item of `GEMINI_MODELS`. The default model did not change.
+- Google docs (aistudio.google.com/docs/models) also list stable IDs without `-preview`: `gemini-3.1-flash-image` (Nano Banana 2), `gemini-3-pro-image` (Nano Banana Pro), `gemini-nano-banana-2.1`, and `gemini-3.1-flash-lite-image`. The app still uses the `-preview` IDs.
+- The Google image docs show only Interactions API examples (`response_format.aspect_ratio`, `image_size` up to `8K`). The app uses `generateContent`. Nano Banana 3 with `generateContent` is not tested yet.
+
+### Feature 12 follow-up: stable model IDs (2026-12-13)
+
+- `GEMINI_MODEL_IDS` in `src/store/types.ts` is now the single source for `GeminiModel`. Preview IDs were replaced with `gemini-3.1-flash-image` and `gemini-3-pro-image`. Added `gemini-nano-banana-2.1`.
+- `MiniRecord.geminiModel` is `string`, because old records and backups can contain retired IDs. Always read it with `toGeminiModel`. This covers IndexedDB, file backups, and cloud backups without a DB version bump.
+
+### Feature 12 follow-up: Nano Banana 2 Lite (2026-12-13)
+
+- Added `gemini-3.1-flash-lite-image` (label "Gemini 3.1 Flash Lite (Nano Banana 2 Lite)") after Nano Banana 2 in `GEMINI_MODEL_IDS` and `GEMINI_MODELS`.

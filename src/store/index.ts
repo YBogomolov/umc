@@ -36,6 +36,7 @@ import {
   type MiniatureMeta,
   type TabId,
   type TabState,
+  toGeminiModel,
 } from './types';
 
 const API_KEY_STORAGE_KEY = 'umc_api_key';
@@ -334,7 +335,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       currentMiniId: miniId,
       currentCollectionId: mini.collectionId,
       activeTab: 'frontal',
-      geminiModel: mini.geminiModel,
+      geminiModel: toGeminiModel(mini.geminiModel),
       frontal: {
         images: frontalImages,
         selectedImageId: mini.selectedImages.frontal ?? frontalImages[0]?.id ?? null,
@@ -621,7 +622,7 @@ void import('@/services/db').then(
           currentMiniId: latestMini.id,
           currentCollectionId: latestMini.collectionId,
           activeTab: 'frontal',
-          geminiModel: mini.geminiModel,
+          geminiModel: toGeminiModel(mini.geminiModel),
           frontal: {
             images: frontalImages,
             selectedImageId: mini.selectedImages.frontal ?? frontalImages[0]?.id ?? null,
